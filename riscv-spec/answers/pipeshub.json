@@ -1,0 +1,1452 @@
+{
+ "system": "pipeshub",
+ "summary": {
+  "fully_correct": 59,
+  "n": 60,
+  "fact_share": 0.994,
+  "right_page_cited": 60,
+  "median_seconds": 16.7
+ },
+ "answers": [
+  {
+   "id": "Q01",
+   "category": "table_lookup",
+   "answer": "Based on the RISC-V Privileged Architecture specification:\n\n### CSR Number & Address\n* **CSR Number / Address:** `0xE12` [1]\n* **Access Class:** **HRO** (Hypervisor Read-Only) [1]\n  * As defined by RISC-V CSR address encoding conventions (`csr[11:0]`), the upper bits `csr[11:8] = 0b1110` (`0xE`) indicate:\n    * `csr[11:10] = 11`: Read-only register [2]\n    * `csr[9:8] = 10`: Hypervisor privilege level is the lowest level permitted to access the CSR [2]\n\n---\n\n### Can HS-Mode Software Write It?\n* **No.** `hgeip` is strictly read-only [1]. \n* Any attempt by HS-mode (or higher privilege mode) software to write to a read-only CSR causes an **illegal-instruction exception** [2].\n* Pending guest external interrupt bits in `hgeip` reflect interrupt controller status and cannot be set or cleared by direct CSR writes to `hgeip` [3].",
+   "cited": [
+    [
+     "priv",
+     20
+    ],
+    [
+     "priv",
+     25
+    ],
+    [
+     "priv",
+     164
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 28.9
+  },
+  {
+   "id": "Q02",
+   "category": "table_lookup",
+   "answer": "For the **Smrnmi** (Resumable Non-Maskable Interrupts) extension, the `mncause` register has the following architectural specifications:\n\n* **CSR Address:** `0x742` [1]\n* **Access Privilege:** **MRW** (Machine-mode read/write) [1]",
+   "cited": [
+    [
+     "priv",
+     28
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 10.5
+  },
+  {
+   "id": "Q03",
+   "category": "table_lookup",
+   "answer": "According to the RISC-V Privileged Architecture specification [1]:\n\n| Register | CSR Address | Privilege | Description |\n| :--- | :--- | :--- | :--- |\n| **`vstimecmp`** | `0x24D` | **HRW** (Hypervisor Read/Write) | Virtual supervisor timer compare register [1] |\n| **`vstimecmph`** | `0x25D` | **HRW** (Hypervisor Read/Write) | Upper 32 bits of `vstimecmp` (RV32 only) [1] |",
+   "cited": [
+    [
+     "priv",
+     26
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 13.1
+  },
+  {
+   "id": "Q04",
+   "category": "table_lookup",
+   "answer": "According to the RISC-V Privileged Architecture specification (Machine-Level ISA, Table 16 / Table 85) [1], when synchronous exceptions occur (Interrupt bit = 0), the trap logic writes the following exception codes to `mcause` [2]:\n\n* **Software-check exception**: **`18`** [2]\n* **Hardware-error exception**: **`19`** [2]",
+   "cited": [
+    [
+     "priv",
+     56
+    ],
+    [
+     "priv",
+     57
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 14.0
+  },
+  {
+   "id": "Q05",
+   "category": "table_lookup",
+   "answer": "Under the RISC-V Privileged Architecture specification (specifically covering the **Sscsrind** indirect CSR access extension alongside counter delegation **Ssccfg** / **Smcdeleg**), when S-mode sets `siselect = 0x40` (the index corresponding to counter `0`, `cycle`), the indirect alias registers `sireg` through `sireg6` map as follows [1]:\n\n| Indirect Register | Aliased Counter / State Register | Notes |\n| :--- | :--- | :--- |\n| **`sireg`** | **`cycle`** | Accesses the lower/full counter state [1]. |\n| **`sireg2`** | **`cyclecfg`** | Accesses the counter configuration state [1]. |\n| **`sireg3`** | *None* | Unmapped; attempts to access raise an illegal-instruction exception [2]. |\n| **`sireg4`** | **`cycleh`** | Accesses the upper 32 bits of `cycle` on RV32 (attempts to access raise an illegal-instruction exception when XLEN = 64) [2]. |\n| **`sireg5`** | **`cyclecfgh`** | Accesses the upper 32 bits of `cyclecfg` on RV32 (attempts to access raise an illegal-instruction exception when XLEN = 64) [2]. |\n| **`sireg6`** | *None* | Unmapped; attempts to access raise an illegal-instruction exception [2]. |",
+   "cited": [
+    [
+     "priv",
+     30
+    ],
+    [
+     "priv",
+     102
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 16.5
+  },
+  {
+   "id": "Q06",
+   "category": "table_lookup",
+   "answer": "In the RISC-V **Smctr** (Control Transfer Records) extension, the `sctrdepth.DEPTH` field (bits 2:0) defines the buffer depth as follows [1]:\n\n* **64-entry CTR buffer**: Selected by encoding **`010`** (or `2`) [2].\n* **256-entry CTR buffer**: Selected by encoding **`100`** (or `4`) [2].\n* **Reserved encodings**: The encodings **`11x`** (i.e., **`110`** and **`111`**, or values `6` and `7`) as well as encoding **`101`** (value `5`) are reserved (specifically, encodings `11x` and any unimplemented depths above `100` are reserved) [2].\n\n---\n\n### Summary of `sctrdepth.DEPTH` Encodings\n\n| Encoding (Binary) | Value | CTR Buffer Depth | Status |\n| :--- | :--- | :--- | :--- |\n| `000` | 0 | 16 entries | Supported |\n| `001` | 1 | 32 entries | Supported |\n| **`010`** | **2** | **64 entries** | **Supported** [2] |\n| `011` | 3 | 128 entries | Supported |\n| **`100`** | **4** | **256 entries** | **Supported** [2] |\n| **`101`** | **5** | \u2014 | Reserved |\n| **`110`** (`11x`) | **6** | \u2014 | **Reserved** [2] |\n| **`111`** (`11x`) | **7** | \u2014 | **Reserved** [2] |\n\n*(Note: The supported depth values are implementation-specific, and the relationship between the encoding value and entry count corresponds to $\\text{depth} = 2^{(\\text{DEPTH} + 4)}$ [3].)*",
+   "cited": [
+    [
+     "priv",
+     108
+    ],
+    [
+     "priv",
+     109
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 16.6
+  },
+  {
+   "id": "Q07",
+   "category": "table_lookup",
+   "answer": "In a RISC-V Control Transfer Record (CTR) entry metadata register (`ctrdata`), the 4-bit `TYPE` field encodings are defined as follows:\n\n* **Co-routine swap**: **`12`** [1]\n* **Function return**: **`13`** [2]\n\n### Reserved `TYPE` Encodings\n* **`6`** and **`7`** are designated as **reserved** [3], [4].\n\n*(Note: Encoding `0` is designated as \"Not used by CTR\" [5].)*",
+   "cited": [
+    [
+     "priv",
+     115
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 33.0
+  },
+  {
+   "id": "Q08",
+   "category": "table_lookup",
+   "answer": "According to Table 35 (*Immediate values loaded by the FLI.S instruction*) in Chapter 26 (*\"Zfa\" Extension for Additional Floating-Point Instructions*) of the RISC-V Unprivileged Architecture specification [1]:\n\n- **When `rs1` is `9`**: The constant loaded is **`0.3125`** [2].  \n  - *IEEE 754 binary32 encoding*: Sign = `0`, Exponent = `01111101`, Significand = `010\u2026000` (hex representation: `0x3e900000` or $5 \\times 2^{-4}$).\n- **When `rs1` is `31`**: The constant loaded is the **Canonical NaN** (preferred assembly syntax: `nan`) [3], [4].  \n  - *IEEE 754 binary32 encoding*: Sign = `0`, Exponent = `11111111`, Significand = `100\u2026000` (hex representation: `0x7fc00000`).",
+   "cited": [
+    [
+     "unpriv",
+     164
+    ],
+    [
+     "unpriv",
+     165
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 20.5
+  },
+  {
+   "id": "Q09",
+   "category": "table_lookup",
+   "answer": "According to the RISC-V Privileged Architecture specification (Section 15.6.3, *Transformed Instruction or Pseudoinstruction for mtinst or htinst*), when a guest-page fault is caused by an implicit memory access for VS-stage address translation and a nonzero guest physical address (GPA) is written to `htval`, `htinst` must be written with a special pseudoinstruction value from Table 56 (zero is not permitted) [1].\n\nFor **VSXLEN=64**, the values written to `htinst` are:\n\n| Operation Type | `htinst` Value | Meaning / Description |\n| :--- | :--- | :--- |\n| **Page-table read** | `0x00003000` | 64-bit read for VS-stage address translation [2] |\n| **Hardware A/D-bit update write** | `0x00003020` | 64-bit write for VS-stage address translation [2] |\n\n### Key Details & Context\n* **Page-table read (`0x00003000`)**: Applies to standard implicit memory reads during VS-stage page-table walks (e.g., reading a VS-level page-table entry) [3], [4].\n* **Hardware A/D-bit update write (`0x00003020`)**: Specifically used when the hardware implementation automatically attempts to update the Accessed (A) and/or Dirty (D) bits in VS-level page tables [4]. Even though an A/D-bit update in hardware is an atomic operation, the pseudoinstruction represents it as a simple write [4].\n* **Pseudoinstruction encoding relation**: These pseudoinstruction values are designed to correspond closely to the standard instruction encodings for basic 64-bit loads and stores (`ld` and `sd`), but with bits 1:0 set to `00` [5], [6].",
+   "cited": [
+    [
+     "priv",
+     168
+    ],
+    [
+     "priv",
+     190
+    ],
+    [
+     "priv",
+     192
+    ],
+    [
+     "priv",
+     193
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 19.7
+  },
+  {
+   "id": "Q10",
+   "category": "table_lookup",
+   "answer": "Based on the RISC-V Privileged Architecture specification (Section 11.5.3, *Cycle Counting*, Table 35: *Cycle Counter Size Options*):\n\n* **Internal `CtrCycleCounter` width**: **19 bits** [1]\n* **Maximum elapsed cycle value it can report**: **524,224** cycles [1]\n\n---\n\n### Additional Context & Calculation\n\n* **Encoding**: The cycle count is represented by a 12-bit mantissa (`CCM`, values 0\u20134095) and exponent bits (`CCE`) [2]. With 3 exponent bits implemented, `CCE` can reach a maximum value of $2^3 - 1 = 7$ (with the unimplemented 4th bit being read-only 0) [3].\n* **Decoded value**: When $CCE > 0$, the elapsed cycle count reported by software is calculated as:\n  $$\\text{Elapsed Cycles} = (2^{12} + \\text{CCM}) \\ll (\\text{CCE} - 1)$$ [4]\n  At saturation where all implemented bits in `CCM` and `CCE` are 1 ($\\text{CCM} = 4095$ and $\\text{CCE} = 7$):\n  $$(4096 + 4095) \\ll (7 - 1) = 8191 \\ll 6 = 524{,}224$$",
+   "cited": [
+    [
+     "priv",
+     116
+    ],
+    [
+     "priv",
+     117
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 12.8
+  },
+  {
+   "id": "Q11",
+   "category": "bit_field",
+   "answer": "Based on the RISC-V Privileged Architecture specification [1]:\n\n### 1. Bit Positions of `mstatus.MPP`\n* **`mstatus.MPP`** (Machine Previous Privilege) occupies **bits 12:11** (a 2-bit field, `MPP[1:0]`) [2].\n\n### 2. Difference Between RV32 and RV64\n* **They do not differ** [3]. \n* In both RV32 and RV64, `mstatus.MPP` is located at **bits 12:11** [2].\n* While RV32 defines a companion register (`mstatush`) to hold upper fields that reside in bits 62:36 of RV64's 64-bit `mstatus` [3], the lower 32 bits of `mstatus`\u2014including the privilege and global interrupt-enable stack fields (`MPP[1:0]`, `SPP`, `MPIE`, `SPIE`, `MIE`, `SIE`)\u2014remain identical in layout and bit positioning across both architectures [2].",
+   "cited": [
+    [
+     "priv",
+     38
+    ],
+    [
+     "priv",
+     39
+    ],
+    [
+     "priv",
+     178
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 16.7
+  },
+  {
+   "id": "Q12",
+   "category": "bit_field",
+   "answer": "The **`vtype`** CSR is an XLEN-wide register that defines the vector extension's current operating configuration [1]. Its bit layout and the locations of the requested fields are as follows:\n\n### Bit Layout Table\n\n| Bit Position | Field Name | Description |\n| :--- | :--- | :--- |\n| **`XLEN-1`** | **`vill`** | Illegal value if set (e.g., bit 31 in RV32, bit 63 in RV64) [2], [3] |\n| **`XLEN-2:8`** | *Reserved* | Reserved if non-zero; should be written with zero [1], [4] |\n| **`7`** | **`vma`** | Vector mask agnostic [5] |\n| **`6`** | **`vta`** | Vector tail agnostic [6] |\n| **`5:3`** | **`vsew[2:0]`** | Selected element width (SEW) setting [7] |\n| **`2:0`** | **`vlmul[2:0]`** | Vector register group multiplier (LMUL) setting [8] |\n\n---\n\n### Graphical Representation (RV32)\n\n```text\n 31      30          8   7     6     5       3   2        0\n+------+---------------+-----+-----+-----------+------------+\n| vill |   reserved    | vma | vta | vsew[2:0] | vlmul[2:0] |\n+------+---------------+-----+-----+-----------+------------+\n```\n*(In general, `vill` resides at bit `XLEN-1`, and bits `XLEN-2:8` are reserved [2], [4].)*",
+   "cited": [
+    [
+     "unpriv",
+     300
+    ],
+    [
+     "unpriv",
+     317
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 13.4
+  },
+  {
+   "id": "Q13",
+   "category": "bit_field",
+   "answer": "When **SXLEN=64**, the fields of the Supervisor Address Translation and Protection (`satp`) register are located and sized as follows [1]:\n\n| Field | Bit Range | Width | Description / Behavior |\n| :--- | :--- | :--- | :--- |\n| **MODE** | Bits 63\u201360 | **4 bits** | Selects the current address-translation scheme (WARL) [2], [1] |\n| **ASID** | Bits 59\u201344 | **16 bits** | Address space identifier for per-address-space translation fences (WARL) [2], [1] |\n| **PPN** | Bits 43\u20130 | **44 bits** | Physical page number of the root page table (WARL) [2], [1] |",
+   "cited": [
+    [
+     "priv",
+     131
+    ],
+    [
+     "priv",
+     132
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 11.0
+  },
+  {
+   "id": "Q14",
+   "category": "bit_field",
+   "answer": "In the RISC-V privileged architecture specification for the Hypervisor extension, the fields in the **`hstatus`** (Hypervisor Status) register [1] are located as follows:\n\n### Bit Positions in `hstatus`\n\n* **`VTVM` (Virtual Trap Virtual Memory)**:\n  * **Bit 20** [2], [3]\n  * When `VTVM = 1`, an attempt in VS-mode to execute `SFENCE.VMA` or `SINVAL.VMA`, or to access CSR `satp`, raises a virtual-instruction exception [3].\n\n* **`VGEIN` (Virtual Guest External Interrupt Number)**:\n  * **Bits 17:12** (a 6-bit field) [4], [3]\n  * `VGEIN` selects a guest external interrupt source for VS-level external interrupts (values between $0$ and `GEILEN`) [3].\n\n---\n\n### Context / Surrounding Bit Layout (Bits 23:12)\nFrom Figure 79 / Figure 80 of the specification [4], [3]:\n\n| Bits | Field | Description |\n| :--- | :--- | :--- |\n| **23** | `WPRI` / Reserved | Reserved [5], [2] |\n| **22** | `VTSR` | Virtual Trap SRET [2], [3] |\n| **21** | `VTW` | Virtual Trap WFI [2], [3] |\n| **20** | **`VTVM`** | **Virtual Trap Virtual Memory** [2], [3] |\n| **19:18** | `WPRI` | Reserved [5], [2] |\n| **17:12** | **`VGEIN`** | **Virtual Guest External Interrupt Number (6 bits)** [4], [3] |",
+   "cited": [
+    [
+     "priv",
+     159
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 17.7
+  },
+  {
+   "id": "Q15",
+   "category": "bit_field",
+   "answer": "According to the RISC-V Privileged Architecture specification (Table 40, *Encoding of satp MODE field*), when **SXLEN=64**, the `satp.MODE` field values are defined as follows [1]:\n\n* **Sv39** (page-based 39-bit virtual addressing): **8**\n* **Sv48** (page-based 48-bit virtual addressing): **9**\n* **Sv57** (page-based 57-bit virtual addressing): **10**\n* **Designated for custom use**: **14\u201315**",
+   "cited": [
+    [
+     "priv",
+     133
+    ]
+   ],
+   "facts": [
+    true,
+    false,
+    true
+   ],
+   "correct": false,
+   "citation_hit": true,
+   "seconds": 11.9
+  },
+  {
+   "id": "Q16",
+   "category": "bit_field",
+   "answer": "In the RISC-V Privileged Architecture specification:\n\n### 1. In `mstatus` on RV64\n* **MDT** (M-mode Disable Trap, from the Smdbltrp extension) sits at **bit 42** [1].\n* **MPELP** (Machine Previous Expected Landing Pad, from the Zicfilp extension) sits at **bit 41** [1].\n\n---\n\n### 2. In `mstatush` on RV32\nFor RV32, bits 30:4 of `mstatush` contain the same fields found in bits 62:36 of `mstatus` on RV64 [2]:\n* **MDT** sits at **bit 10** [3].\n* **MPELP** sits at **bit 9** [3].\n\n---\n\n### Summary Table\n\n| Register | Architecture | MDT Position | MPELP Position |\n| :--- | :--- | :--- | :--- |\n| **`mstatus`** | RV64 | Bit 42 [1] | Bit 41 [1] |\n| **`mstatush`** | RV32 | Bit 10 [3] | Bit 9 [3] |",
+   "cited": [
+    [
+     "priv",
+     39
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 25.2
+  },
+  {
+   "id": "Q17",
+   "category": "bit_field",
+   "answer": "In the RISC-V Privileged Architecture specification, the 64-bit Machine Environment Configuration register (`menvcfg`) defines the bit positions of these fields as follows [1] [2] [3]:\n\n| Field | Bit Position(s) in `menvcfg` | Bit Position(s) in `menvcfgh` (RV32) | Description |\n| :--- | :--- | :--- | :--- |\n| **STCE** | **63** [1] | 31 [4] | STimecmp Enable (Sstc extension) [5] |\n| **PBMTE** | **62** [1] | 30 [4] | Page-Based Memory Types Enable (Svpbmt extension) [6] |\n| **ADUE** | **61** [1] | 29 [4] | A/D Update Enable (Svadu extension) [5] |\n| **CDE** | **60** [1] | 28 [4] | Counter Delegation Enable (Smcdeleg extension) [5] |\n| **DTE** | **59** [1] | 27 [4] | Double Trap Enable (Ssdbltrp extension) [4] |\n| **PMM** | **33:32** [2] | 1:0 [4] | Pointer Masking Mode (Smnpm extension, 2-bit WARL field) [2] [7] |\n\n*(Note: For RV32, these fields reside in the upper half of `menvcfg`, which is accessed via the 32-bit alias register `menvcfgh` [4].)*",
+   "cited": [
+    [
+     "priv",
+     61
+    ],
+    [
+     "priv",
+     62
+    ],
+    [
+     "priv",
+     63
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 25.3
+  },
+  {
+   "id": "Q18",
+   "category": "bit_field",
+   "answer": "In the RISC-V Privileged Architecture specification, the **`mseccfg`** (Machine Security Configuration) register defines the following bit positions for these fields [1], [2], [3]:\n\n| Field | Bit Position | Description / Extension |\n|---|:---:|---|\n| **MML** | **0** | **Machine Mode Lockdown** (Smepmp [4]) |\n| **MMWP** | **1** | **Machine-Mode Allowlist Policy** (Smepmp [4], [5]) |\n| **RLB** | **2** | **Rule Locking Bypass** (Smepmp [4]) |\n| **USEED** | **8** | **U-mode seed CSR access control** (Zkr [3]) |\n| **SSEED** | **9** | **S-mode seed CSR access control** (Zkr [3]) |\n| **MLPE** | **10** | **Machine Landing Pad Enable** (Zicfilp [6]) |\n\n*(Note: Bits 7:3 and bits 15:11 are reserved WPRI fields [1], [2].)*",
+   "cited": [
+    [
+     "priv",
+     64
+    ],
+    [
+     "priv",
+     65
+    ],
+    [
+     "priv",
+     66
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 35.8
+  },
+  {
+   "id": "Q19",
+   "category": "bit_field",
+   "answer": "In the RISC-V **Smrnmi** extension, the bit positions of the fields in the **`mnstatus`** (Resumable NMI status) register are as follows [1]:\n\n| Field | Bit Position(s) | Width | Description |\n| :--- | :--- | :--- | :--- |\n| **MNPP** | **12:11** | 2 bits | Previous privilege mode of the interrupted context (WARL) |\n| **MNPELP** | **9** | 1 bit | Previous Expected Landing Pad (ELP) state (when the `Zicfilp` extension is implemented) |\n| **MNPV** | **7** | 1 bit | Previous virtualization mode of the interrupted context (WARL) |\n| **NMIE** | **3** | 1 bit | Non-maskable interrupt enable bit |\n\n*(Note: Bits 2:0, 6:4, 8, 10, and MXLEN-1:13 are reserved [1].)*",
+   "cited": [
+    [
+     "priv",
+     99
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 17.5
+  },
+  {
+   "id": "Q20",
+   "category": "bit_field",
+   "answer": "Based on the RISC-V Privileged Architecture specification (Volume II, Section 11.2.3 and Section 11.5.3 on the Smctr extension) [1], [2], the Control Transfer Record Metadata Register (**`ctrdata`**) is a **64-bit** register [1].\n\n---\n\n### Field Layout of `ctrdata`\n\n| Bits | Field | Access | Description |\n| :--- | :--- | :--- | :--- |\n| **63:32** | *WPRI* | \u2014 | Reserved (WPRI, read-only 0 unless custom extensions are enabled) [3], [4] |\n| **31:16** | **CC** | WARL | **Cycle Count** [3], [5] |\n| **15** | **CCV** | WARL | **Cycle Count Valid** [3], [6] |\n| **14:4** | *WPRI* | \u2014 | Reserved (WPRI, read-only 0 unless custom extensions are enabled) [3], [4] |\n| **3:0** | **TYPE** | WARL | **Transfer Type** (identifies the control flow transfer type) [3], [7] |\n\n---\n\n### Bit Positions of CC, CCV, and TYPE\n\n* **`CC`**: Bits **[31:16]** [3], [5]\n* **`CCV`**: Bit **[15]** [3], [6]\n* **`TYPE`**: Bits **[3:0]** [3], [7]\n\n*(Note: Unimplemented fields are read-only 0 [1].)*\n\n---\n\n### How CC is Split\n\nThe 16-bit **`CC[15:0]`** field represents the elapsed active CPU cycles since the prior CTR record using a compressed floating-point representation [5], [2]:\n\n* **CCE (Cycle Count Exponent)**: 4 bits, located in **`CC[15:12]`** (bits **[31:28]** of `ctrdata`) [5], [2].\n* **CCM (Cycle Count Mantissa)**: 12 bits, located in **`CC[11:0]`** (bits **[27:16]** of `ctrdata`) [5], [2].",
+   "cited": [
+    [
+     "priv",
+     111
+    ],
+    [
+     "priv",
+     116
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 25.3
+  },
+  {
+   "id": "Q21",
+   "category": "instruction_encoding",
+   "answer": "The full 32-bit instruction field encoding for **MRET** (Machine-Mode Trap Return) is defined as follows [1]:\n\n### Field Breakdown\n\n| Field | Bit Range | Value (Binary) | Value (Hex / Decimal) | Description |\n| :--- | :--- | :--- | :--- | :--- |\n| **funct7** | `[31:25]` | `0011000` | `0x18` | Function 7 code for MRET |\n| **rs2** | `[24:20]` | `00010` | `0x02` (2) | Sub-function specifier for trap returns |\n| **rs1** | `[19:15]` | `00000` | `0x00` (`x0`) | Reserved / zero |\n| **funct3** | `[14:12]` | `000` | `0x0` | `PRIV` (Privileged instruction space) [2] |\n| **rd** | `[11:7]` | `00000` | `0x00` (`x0`) | Reserved / zero |\n| **opcode** | `[6:0]` | `1110011` | `0x73` | `SYSTEM` major opcode |\n\n---\n\n### Alternative View (I-Type / `funct12`)\n\nWhen viewed under the 12-bit privileged function format (`funct12` spanning bits `[31:20]`) [2]:\n\n- **funct12** (`[31:20]`): `001100000010` (`0x302`)\n- **rs1** (`[19:15]`): `00000`\n- **funct3** (`[14:12]`): `000`\n- **rd** (`[11:7]`): `00000`\n- **opcode** (`[6:0]`): `1110011`\n\n---\n\n### Full 32-bit Value\n\n- **Binary**: `0011 0000 0010 0000 0000 0000 0111 0011`\n- **Hexadecimal**: `0x30200073`",
+   "cited": [
+    [
+     "priv",
+     68
+    ],
+    [
+     "priv",
+     210
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 18.9
+  },
+  {
+   "id": "Q22",
+   "category": "instruction_encoding",
+   "answer": "The encoding for the RISC-V hypervisor instruction **HLVX.WU** is specified as follows [1]:\n\n| Field | Bit Range | Binary Value | Description / Value |\n| :--- | :--- | :--- | :--- |\n| **funct7** | `[31:25]` | `0110100` | Operation code identifier |\n| **rs2** | `[24:20]` | `00011` | Sub-opcode / fixed constant field |\n| **rs1** | `[19:15]` | `src` | Source register holding the virtual address |\n| **funct3** | `[14:12]` | `100` | Instruction function code (`PRIVM`) |\n| **rd** | `[11:7]` | `dest` | Destination register |\n| **opcode** | `[6:0]` | `1110011` | `SYSTEM` opcode |\n\nIn summary:\n- **funct7**: `0110100` [1]\n- **rs2 field**: `00011` [1]\n- **funct3**: `100` [1]\n- **opcode**: `1110011` [1]",
+   "cited": [
+    [
+     "priv",
+     210
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 9.8
+  },
+  {
+   "id": "Q23",
+   "category": "instruction_encoding",
+   "answer": "According to the RISC-V Instruction Set Manual (RV64A Standard Extension) [1]:\n\n* **funct5**: `11100`\n* **funct3**: `011` (indicates 64-bit doubleword width `.D`)\n* **major opcode**: `0101111` (AMO major opcode)",
+   "cited": [
+    [
+     "unpriv",
+     608
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 14.5
+  },
+  {
+   "id": "Q24",
+   "category": "instruction_encoding",
+   "answer": "For the RV64M instruction **DIVUW**, the encoding fields are as follows [1]:\n\n- **funct7**: `0000001`\n- **funct3**: `101`\n- **opcode**: `0111011`",
+   "cited": [
+    [
+     "unpriv",
+     607
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 8.9
+  },
+  {
+   "id": "Q25",
+   "category": "instruction_encoding",
+   "answer": "According to **Table 72 (RISC-V base opcode map, `inst[1:0]=11`)** in the RISC-V Unprivileged Architecture manual [1]:\n\n- **`inst[1:0]`**: `11`\n- **`inst[4:2]`**: `101`\n- **`inst[6:5]`**: `10`\n\nCombining these bits gives opcode `1010111` (or in hex `0x57`), which corresponds to the major opcode **`OP-V`** [2] [3].",
+   "cited": [
+    [
+     "unpriv",
+     312
+    ],
+    [
+     "unpriv",
+     603
+    ]
+   ],
+   "facts": [
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 14.2
+  },
+  {
+   "id": "Q26",
+   "category": "instruction_encoding",
+   "answer": "The **MNRET** (Machine Non-maskable interrupt Return) instruction introduced by the **Smrnmi** extension is encoded in the SYSTEM opcode space using the standard trap-return instruction format [1], [2].\n\n### 32-bit Field Breakdown\n\n| Bit Range | Field | Width | Binary Value | Hex / Value | Description |\n| :--- | :--- | :---: | :---: | :---: | :--- |\n| **[31:25]** | `funct7` | 7 bits | `0111000` | `0x38` | Distinguishes `MNRET` from `SRET` (`0001000`) and `MRET` (`0011000`) [3], [4], [2] |\n| **[24:20]** | `rs2` | 5 bits | `00010` | `2` (`x2`) | Fixed trap-return specifier [2] |\n| **[19:15]** | `rs1` | 5 bits | `00000` | `0` (`x0`) | Reserved / zero [2] |\n| **[14:12]** | `funct3` | 3 bits | `000` | `0` | PRIV / system sub-function [2] |\n| **[11:7]** | `rd` | 5 bits | `00000` | `0` (`x0`) | Reserved / zero [2] |\n| **[6:0]** | `opcode` | 7 bits | `1110011` | `0x73` | SYSTEM major opcode [2] |\n\n---\n\n### Full 32-Bit Encodings\n\n- **Binary**: `0111000 00010 00000 000 00000 1110011`  \n  *(Grouped by nibbles: `0111 0000 0010 0000 0000 0000 0111 0011`)*\n- **Hexadecimal**: `0x70200073`",
+   "cited": [
+    [
+     "priv",
+     98
+    ],
+    [
+     "priv",
+     210
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 35.8
+  },
+  {
+   "id": "Q27",
+   "category": "instruction_encoding",
+   "answer": "In the RISC-V **Smctr** (Control Transfer Records) extension, the **`SCTRCLR`** (Supervisor CTR Clear) instruction is encoded as a `SYSTEM` instruction with the following field specification [1] [2] [3]:\n\n### Bit Fields Breakdown\n\n| Bits | Field | Width | Value (Binary) | Value (Hex) | Description |\n| :--- | :--- | :---: | :---: | :---: | :--- |\n| **31:25** | `funct7` | 7 | `0001000` | `0x08` | Upper 7 bits of `funct12` (`0x104`) [2] [3] |\n| **24:20** | `rs2` | 5 | `00100` | `0x04` | Lower 5 bits of `funct12` (`0x104`) [2] [3] |\n| **19:15** | `rs1` | 5 | `00000` | `0x00` | Must be `x0` [2] [3] |\n| **14:12** | `funct3` | 3 | `000` | `0x0` | `PRIV` / System opcode modifier [2] [3] |\n| **11:7** | `rd` | 5 | `00000` | `0x00` | Must be `x0` [2] [3] |\n| **6:0** | `opcode` | 7 | `1110011` | `0x73` | `SYSTEM` opcode [2] [3] |\n\n---\n\n### Alternative View (12-bit `funct12`)\n\nWhen viewed using the standard 12-bit system instruction layout (`funct12`, `rs1`, `funct3`, `rd`, `opcode`) [1]:\n* **`funct12` (bits 31:20)**: `0x104` (`0001 0000 0100`b) [2]\n* **`rs1` (bits 19:15)**: `0` (`00000`b) [2]\n* **`funct3` (bits 14:12)**: `0` (`000`b) [2]\n* **`rd` (bits 11:7)**: `0` (`00000`b) [2]\n* **`opcode` (bits 6:0)**: `SYSTEM` (`1110011`b / `0x73`) [2]\n\n---\n\n### Full 32-bit Machine Code\n* **Binary**: `0001000 00100 00000 000 00000 1110011` [3]\n* **Hexadecimal**: **`0x10400073`**",
+   "cited": [
+    [
+     "priv",
+     111
+    ],
+    [
+     "priv",
+     210
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 15.3
+  },
+  {
+   "id": "Q28",
+   "category": "instruction_encoding",
+   "answer": "According to the RISC-V Unprivileged Architecture specification (Zicboz extension) [1], the encoding for the **`CBO.ZERO`** instruction is an I-type instruction format with the following fields [2], [3]:\n\n| Field | Bit Positions | Binary Value | Hex / Decimal | Name / Meaning |\n| :--- | :--- | :--- | :--- | :--- |\n| **`imm[11:0]`** | bits [31:20] | `0000 0000 0100` | `0x004` (4) | CBO function code for ZERO [3] |\n| **`rs1`** | bits [19:15] | `xxxxx` | \u2014 | Base address register [2], [3] |\n| **`funct3`** | bits [14:12] | `010` | `0x2` | `CBO` [2], [3] |\n| **`rd`** | bits [11:7] | `00000` | `0x00` (`x0`) | Reserved / 0 [3] |\n| **`opcode`** | bits [6:0] | `0001111` | `0x0F` | `MISC-MEM` [2], [3] |",
+   "cited": [
+    [
+     "unpriv",
+     116
+    ],
+    [
+     "unpriv",
+     129
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 15.8
+  },
+  {
+   "id": "Q29",
+   "category": "instruction_encoding",
+   "answer": "In the RISC-V **Zimop** extension, the 32-bit instruction encoding for **`MOP.R.n`** (where $n$ is an integer between 0 and 31, inclusive) [1], [2] is laid out across the instruction word as follows [3], [4]:\n\n---\n\n### 1. Scattering of the 5-Bit Index $n$ ($n[4:0]$)\nThe 5-bit index $n$ is split across three separate bit positions in the upper half of the instruction word [3], [4]:\n\n- **$n[4]$** is located at **bit 30** [3], [4].\n- **$n[3:2]$** are located at **bits 27\u201326** [3], [4].\n- **$n[1:0]$** are located at **bits 21\u201320** [3], [4].\n\n---\n\n### 2. Fixed Bits of the Instruction Word\nThe fixed bits and standard register fields of `MOP.R.n` are [3], [4]:\n\n- **Bit 31**: `1` [3], [4]\n- **Bits 29\u201328**: `00` [3], [4]\n- **Bit 25**: `0` [3], [4]\n- **Bits 24\u201322**: `111` [3], [4]\n- **Bits 14\u201312 (`funct3`)**: `100` [3], [4]\n- **Bits 6\u20130 (`opcode`)**: `1110011` (`SYSTEM` major opcode, `0x73`) [3], [4], [5]\n\n*(The remaining bits define the general-purpose registers: **bits 19\u201315** encode **`rs1`** and **bits 11\u20137** encode destination register **`rd`** [3], [4]).*\n\n---\n\n### Summary Bit Layout\n\n| Bits | Field / Value | Description |\n| :--- | :--- | :--- |\n| **31** | `1` | Fixed bit [3], [4] |\n| **30** | `n[4]` | Index bit 4 [3], [4] |\n| **29:28** | `00` | Fixed bits [3], [4] |\n| **27:26** | `n[3:2]` | Index bits 3 and 2 [3], [4] |\n| **25** | `0` | Fixed bit [3], [4] |\n| **24:22** | `111` | Fixed bits [3], [4] |\n| **21:20** | `n[1:0]` | Index bits 1 and 0 [3], [4] |\n| **19:15** | `rs1` | Source register specifier [3], [4] |\n| **14:12** | `100` | Fixed `funct3` field [3], [4] |\n| **11:7** | `rd` | Destination register specifier [3], [4] |\n| **6:0** | `1110011` | Fixed major opcode (`SYSTEM`) [3], [4], [5] |",
+   "cited": [
+    [
+     "unpriv",
+     79
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 21.8
+  },
+  {
+   "id": "Q30",
+   "category": "instruction_encoding",
+   "answer": "Based on the RISC-V Unprivileged Architecture specification (Chapter 15, *\"Zacas\" Extension for Atomic Compare-and-Swap (CAS) Instructions*):\n\n### Encodings for `AMOCAS.Q`\n* **`funct5`**: `00101` [1]\n* **`funct3`**: `100` [2]\n\n---\n\n### Register-Number Constraint on `rd` and `rs2`\n* `AMOCAS.Q` operates on a 128-bit value using a register pair consisting of `rd` and `rd+1`, and a register pair consisting of `rs2` and `rs2+1` [3].\n* **Even-numbered requirement**: The first register in each pair must be **even-numbered**; encodings specifying an **odd-numbered register** in `rs2` or `rd` are **reserved** [3].",
+   "cited": [
+    [
+     "unpriv",
+     95
+    ],
+    [
+     "unpriv",
+     96
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 16.8
+  },
+  {
+   "id": "Q31",
+   "category": "cross_section",
+   "answer": "Based on the RISC-V Privileged Architecture Specification (Volume II, Version 20260120):\n\n---\n\n### 1. Cause Code Reported\nWhen a guest running in **VS-mode** executes an `ECALL` instruction, the synchronous exception cause reported is:\n* **Exception Code `10`**: **Environment call from VS-mode** [1].\n\n*(In contrast, an `ECALL` from U-mode/VU-mode reports cause `8`, and an `ECALL` from HS-mode/S-mode reports cause `9` [1]).*\n\n---\n\n### 2. Can the Hypervisor Use `hedeleg` to Send the Trap Directly to VS-Mode?\n**No, the hypervisor cannot delegate this trap straight to the guest's VS-mode handler.**\n\n* **Bit 10 in `hedeleg` is read-only zero**: In RISC-V trap delegation, bit positions in exception delegation registers correspond to the exception cause codes. Just as an execution environment cannot delegate its own environment calls to a lower or equivalent mode (e.g., bit 11 for M-mode ECALL in `medeleg` is read-only zero [2]), bit 10 in `hedeleg` is read-only zero [3].\n* **Architectural Purpose**: An `ECALL` executed from VS-mode is a requested trap intended as an explicit service call to the enclosing supervisor execution environment (the HS-mode hypervisor, typically implementing the RISC-V Supervisor Binary Interface / SBI) [4], [5]. As a result, when delegated by M-mode via `medeleg[10]`, the trap is always taken into **HS-mode** and cannot be further delegated to VS-mode by hardware [6].",
+   "cited": [
+    [
+     "priv",
+     50
+    ],
+    [
+     "priv",
+     162
+    ],
+    [
+     "priv",
+     185
+    ],
+    [
+     "priv",
+     188
+    ],
+    [
+     "unpriv",
+     33
+    ],
+    [
+     "unpriv",
+     40
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 93.6
+  },
+  {
+   "id": "Q32",
+   "category": "cross_section",
+   "answer": "When `hstatus.VTVM = 1` and VS-mode code executes a CSR read of `satp`:\n\n- **Exception Raised:** A **virtual-instruction exception** is raised [1].\n- **Exception Code:** Code **`22`** (with the `Interrupt` bit set to `0`) is written to the cause register (`mcause` or `scause`, depending on which privilege mode traps the exception) [2] [3].\n\n### Context & Architectural Details\n- In the RISC-V Privileged Architecture (Hypervisor extension), `hstatus.VTVM` is defined analogously to `mstatus.TVM`, but it affects execution specifically in VS-mode and raises virtual-instruction exceptions instead of illegal-instruction exceptions [1].\n- Attempting in VS-mode to execute `SFENCE.VMA`, `SINVAL.VMA`, or to access `satp` when `hstatus.VTVM = 1` raises a virtual-instruction trap to allow the hypervisor in HS-mode to intercept and emulate virtual-memory operations [1] [4].",
+   "cited": [
+    [
+     "priv",
+     159
+    ],
+    [
+     "priv",
+     185
+    ],
+    [
+     "priv",
+     186
+    ],
+    [
+     "priv",
+     187
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 15.7
+  },
+  {
+   "id": "Q33",
+   "category": "cross_section",
+   "answer": "According to the RISC-V Privileged Architecture Specification (Volume II, Version 20260120), when a guest load instruction causes a G-stage (guest-page) fault taken into HS-mode:\n\n---\n\n### 1. Reported `scause` Code\n* **Interrupt bit:** `0` (synchronous exception) [1].\n* **Exception code:** **`21`** [2], [3].\n* **Exception description:** **Load guest-page fault** [2], [3].\n\n*(For reference, instruction guest-page faults use code 20, load guest-page faults use code 21, and store/AMO guest-page faults use code 23 [2], [4], [3].)*\n\n---\n\n### 2. Contents of `htval`\nWhen a guest-page-fault trap is taken into HS-mode, `htval` is written with either **zero** or the **faulting guest physical address (GPA) shifted right by 2 bits** (`GPA >> 2`) [5], [6]:\n\n* **Explicit access (direct translation of the load address):**  \n  A nonzero value in `htval` holds the guest physical address that faulted, shifted right by 2 bits, corresponding to the exact virtual address written to `stval` (or the faulting portion of the access for misaligned accesses) [5], [6].\n* **Implicit access (first-stage / VS-stage translation):**  \n  If the guest-page fault arises due to an implicit memory access during VS-stage address translation (for example, attempting to read a VS-level page table entry), `htval` contains the 2-bit right-shifted guest physical address of the implicit memory access that faulted [5].\n* **Shift-by-2 encoding rationale:**  \n  The GPA is shifted right by 2 bits to accommodate guest physical addresses wider than the current `XLEN` (e.g., RV32 allows up to 34-bit GPAs, reported in `htval[31:0]` as bits 33:2) [5]. \n  * If software requires the least-significant two bits of the GPA, for explicit accesses they are ordinarily identical to bits 1:0 of the faulting guest virtual address in `stval` [5].\n  * For implicit accesses for VS-stage address translation, bits 1:0 are zeros [5].\n* **Implementation behavior:**  \n  `htval` is a WARL register that must be able to hold zero, and hardware is permitted to write zero if it does not supply the faulting GPA [5].",
+   "cited": [
+    [
+     "priv",
+     168
+    ],
+    [
+     "priv",
+     183
+    ],
+    [
+     "priv",
+     185
+    ],
+    [
+     "priv",
+     186
+    ],
+    [
+     "priv",
+     188
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 42.9
+  },
+  {
+   "id": "Q34",
+   "category": "cross_section",
+   "answer": "According to the RISC-V Privileged Architecture specification:\n\n* **At M/HS level:**\n  The virtual supervisor timer interrupt has cause code **6** [1], [2]. (In `mcause` or `scause`, this is represented with the high-order Interrupt bit set to 1 and the exception code field set to 6) [2], [3].\n\n* **In `vscause` seen by the guest:**\n  When the virtual supervisor timer interrupt (code 6) is delegated to VS-mode via `hideleg`, the hardware automatically translates it into a standard **supervisor timer interrupt**, giving cause code **5** [1]. (In `vscause`, the Interrupt bit is set to 1 and the exception code field is 5) [1], [3].",
+   "cited": [
+    [
+     "priv",
+     161
+    ],
+    [
+     "priv",
+     173
+    ],
+    [
+     "priv",
+     185
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 15.0
+  },
+  {
+   "id": "Q35",
+   "category": "cross_section",
+   "answer": "When M-mode firmware sets `mstatus.MPRV=1` with `mstatus.MPP=S`:\n\n### 1. Privilege Governing Loads and Stores\n* **Supervisor mode (S-mode)**: When `MPRV=1`, explicit memory accesses (loads and stores) are translated and protected, and endianness is applied, as though the current privilege mode were set to `MPP` [1]. Because `MPP=S`, data accesses are governed by **S-mode** privilege, translation, and protection rules (including MMU translation and PMP checks applicable to S-mode) [1], [2].\n\n### 2. Privilege Governing Instruction Fetches\n* **Machine mode (M-mode)**: Instruction address translation and protection are unaffected by the setting of `MPRV` [1]. Because the processor is executing in M-mode, instruction fetches remain governed by **M-mode** [1].\n\n### 3. Does `mstatus.SUM` Matter?\n* **Yes, it matters**: While the `SUM` (permit Supervisor User Memory access) bit is ordinarily ignored when the processor is not executing in S-mode, the specification explicitly states that **`SUM` is in effect when `MPRV=1` and `MPP=S`** [1].\n  * If page-based virtual memory is active and `SUM=0`, any load or store to a page marked accessible by User mode (`U=1` in the PTE) will fault [1].\n  * If `SUM=1`, S-mode accesses to `U=1` pages are permitted [1].\n  * *(Note: If page-based virtual memory is not in effect, `SUM` has no effect [1].)*",
+   "cited": [
+    [
+     "priv",
+     42
+    ],
+    [
+     "priv",
+     77
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 15.6
+  },
+  {
+   "id": "Q36",
+   "category": "cross_section",
+   "answer": "Based on the RISC-V specification:\n\n### 1. Exception Raised\nAccording to Section 20.5 (*CSR controls for CMO instructions*) of the RISC-V Unprivileged Architecture Manual, execution of `CBO.ZERO` is controlled by the following rules [1]:\n\n```text\n// illegal-instruction exceptions\nif (((priv_mode != M) && !menvcfg.CBZE) ||\n    ((priv_mode == U) && !senvcfg.CBZE))\n{\n    <raise illegal-instruction exception>\n}\n// virtual-instruction exceptions\nelse if (((priv_mode == VS) && !henvcfg.CBZE) ||\n         ((priv_mode == VU) && !(henvcfg.CBZE && senvcfg.CBZE)))\n{\n    <raise virtual-instruction exception>\n}\n// execute instruction\nelse\n{\n    <execute CBO.ZERO>\n}\n```\n\nSince the guest is executing in **VU-mode** with:\n- `menvcfg.CBZE = 1`\n- `henvcfg.CBZE = 1`\n- `senvcfg.CBZE = 0`\n\nThe first check for an illegal-instruction exception does not trigger (because `menvcfg.CBZE = 1` and the privilege mode is VU, not U) [1]. \n\nNext, under VU-mode, the condition `!(henvcfg.CBZE && senvcfg.CBZE)` evaluates to `!(1 && 0) = true` [1]. Therefore, a **virtual-instruction exception** is raised [1].\n\n---\n\n### 2. Exception Code in the Cause Register\nIn the RISC-V Privileged Architecture Manual (Chapter 15, *Hypervisor Extension*, Section 15.6.1 *Trap Cause Codes* / Table 50), the hypervisor extension defines the trap cause code for a **virtual-instruction exception** as **22** (decimal) or **`0x16`** [2].",
+   "cited": [
+    [
+     "priv",
+     185
+    ],
+    [
+     "unpriv",
+     125
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 16.7
+  },
+  {
+   "id": "Q37",
+   "category": "cross_section",
+   "answer": "Based on the RISC-V Unprivileged and Privileged Architecture specifications, here are the exceptions and cause codes that result when `WRS.NTO` executes in VS-mode and does not complete within the implementation-specific bounded time limit:\n\n---\n\n### 1. When `hstatus.VTW = 1` and `mstatus.TW = 0`\n* **Exception:** **Virtual-instruction exception** [1]\n* **Cause Code:** **`22`** [2], [3]\n* **Details:** \n  When executing in VS-mode with `hstatus.VTW = 1` and `mstatus.TW = 0`, if `WRS.NTO` does not complete within an implementation-specific bounded time limit, it causes a **virtual-instruction exception** [1]. In the RISC-V trap cause encodings for `mcause`/`scause` (augmented by the Hypervisor extension), synchronous exception code `22` is assigned to virtual-instruction exceptions [2], [3].\n\n---\n\n### 2. When `mstatus.TW = 1`\n* **Exception:** **Illegal-instruction exception** [1]\n* **Cause Code:** **`2`** [4]\n* **Details:** \n  When the `TW` (Timeout Wait) bit in `mstatus` is set (`mstatus.TW = 1`), executing `WRS.NTO` in any privilege mode other than M-mode (which includes VS-mode) that does not complete within the bounded time limit causes an **illegal-instruction exception** [1]. In the RISC-V synchronous exception cause table, exception code `2` corresponds to an illegal instruction [4].\n\n---\n\n### Summary Comparison\n\n| Configuration | Resulting Exception | Cause Code (Exception Code) |\n| :--- | :--- | :--- |\n| `hstatus.VTW = 1` and `mstatus.TW = 0` | **Virtual-instruction exception** [1] | **`22`** [2] |\n| `mstatus.TW = 1` (regardless of `hstatus.VTW`) | **Illegal-instruction exception** [1] | **`2`** [4] |",
+   "cited": [
+    [
+     "priv",
+     57
+    ],
+    [
+     "priv",
+     185
+    ],
+    [
+     "priv",
+     186
+    ],
+    [
+     "unpriv",
+     94
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 21.0
+  },
+  {
+   "id": "Q38",
+   "category": "cross_section",
+   "answer": "**No, software does not get entropy.** Instead, executing the `csrr` pseudoinstruction raises an **illegal-instruction exception** [1].\n\n### Why It Fails\n1. **`csrr` is a read-only access**: The assembler pseudoinstruction `csrr rd, csr` expands to `csrrs rd, csr, x0` [2]. \n2. **Read-only accesses to `seed` are illegal**: The Zkr specification explicitly mandates that any attempt to access the `seed` CSR using read-only CSR instructions (`csrrs`/`csrrc` with `rs1 = x0` or `csrrsi`/`csrrc` with `uimm = 0`) must raise an illegal-instruction exception [1].\n3. **Privilege control restriction**: Under `mseccfg.USEED = 1`, only read-write accesses to `seed` are permitted from U-mode; any other type of access raises an illegal-instruction exception [3].\n4. **Architectural rationale**: Polling physical entropy requires an atomic wipe-on-read side effect (clearing the secret entropy bits and transitioning the state to prevent reuse) [4]. Because standard RISC-V CSR reads cannot have side effects, the specification mandates a write operation to trigger polling and flushing [1], [5].\n\n---\n\n### Instruction Form to Use Instead\nSoftware should use a CSR instruction that performs a write operation [1]:\n\n```assembly\ncsrrw rd, seed, x0\n```\n\nAny CSR-access instruction other than the read-only forms may be used; hardware ignores the written value (`rs1` or `uimm`) and treats the write solely as a signal to poll and flush the entropy source [1].",
+   "cited": [
+    [
+     "priv",
+     64
+    ],
+    [
+     "unpriv",
+     68
+    ],
+    [
+     "unpriv",
+     456
+    ],
+    [
+     "unpriv",
+     471
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 17.5
+  },
+  {
+   "id": "Q39",
+   "category": "cross_section",
+   "answer": "### 1. Behavior in U-Mode\n\nWhen `menvcfg.SSE = 1` and `senvcfg.SSE = 0`:\n\n* **Exception raised**: An **illegal-instruction exception** is raised [1] [2].\n* **`mcause` code**: The synchronous exception code for an illegal instruction is **`2`** (with `Interrupt = 0`) [3].\n\n---\n\n### 2. What Changes in VU-Mode\n\nIf the exact same condition occurs while executing in **VU-mode** (Virtual User mode under the Hypervisor extension):\n\n* **Exception raised**: Instead of an illegal-instruction exception, a **virtual-instruction exception** is raised [1] [2].\n* **`mcause` code**: \n  * If the trap is taken into M-mode (or delegated to HS-mode via `medeleg`), the exception code written to `mcause` (or `scause`) is **`22`** (with `Interrupt = 0`), which designates a virtual-instruction exception [4].\n* **Architectural purpose**: Raising a virtual-instruction exception rather than a standard illegal-instruction exception allows the hypervisor (HS-mode) to trap and inspect or emulate the guest supervisor\u2019s environment configuration rather than treating it as an unhandled illegal instruction directly within the guest [5] [4].",
+   "cited": [
+    [
+     "priv",
+     20
+    ],
+    [
+     "priv",
+     128
+    ],
+    [
+     "priv",
+     131
+    ],
+    [
+     "priv",
+     185
+    ],
+    [
+     "unpriv",
+     593
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 24.8
+  },
+  {
+   "id": "Q40",
+   "category": "cross_section",
+   "answer": "Under the RISC-V Privileged Architecture (Hypervisor extension):\n\n### 1. Exception Type\nThe exception raised is an **illegal-instruction exception**, **not** a virtual-instruction exception [1].\n\n* **Architectural Rule**: While $V=1$, both `vsstatus.VS` and the HS-level `sstatus.VS` are concurrently in effect [2]. An attempt to execute a vector instruction when either field is set to `Off` (0) raises an exception [2].\n* **Deviation from the HS-qualified rule**: Normally when $V=1$, an HS-qualified instruction prevented from executing due to configuration or privilege raises a virtual-instruction exception (code 22) [3]. However, the specification explicitly notes an exception to this rule:\n  > *\"Fields FS and VS in registers sstatus and vsstatus deviate from the usual HS-qualified rule. If an instruction is prevented from executing because FS or VS is zero in either sstatus or vsstatus, the exception raised is always an illegal-instruction exception, never a virtual-instruction exception.\"* [1]\n\n---\n\n### 2. Trap Cause Code\n* The exception cause code reported in `mcause` (or `scause` / `vscause` if delegated) is **`2`** (`Illegal instruction`, with Interrupt bit = 0) [4].",
+   "cited": [
+    [
+     "priv",
+     57
+    ],
+    [
+     "priv",
+     171
+    ],
+    [
+     "priv",
+     186
+    ],
+    [
+     "priv",
+     187
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 22.1
+  },
+  {
+   "id": "Q41",
+   "category": "prose_rule",
+   "answer": "According to the RISC-V Privileged Architecture specification, if software writes to `satp` with an unsupported `MODE` value, **the entire write has no effect, and no fields in `satp` are modified** [1].",
+   "cited": [
+    [
+     "priv",
+     132
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 8.9
+  },
+  {
+   "id": "Q42",
+   "category": "prose_rule",
+   "answer": "**No**, the hardware does not read the CSR. \n\nAccording to the RISC-V specification, if `rd = x0`, the `CSRRW` instruction **shall not read the CSR** and **shall not cause any of the side effects that might occur on a CSR read** [1]. \n\nBecause reading the CSR is omitted when `rd = x0`, this form is used for the standard write-only assembler pseudoinstruction `CSRW csr, rs1` (which is encoded as `CSRRW x0, csr, rs1`) [2].",
+   "cited": [
+    [
+     "unpriv",
+     66
+    ],
+    [
+     "unpriv",
+     68
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 10.1
+  },
+  {
+   "id": "Q43",
+   "category": "prose_rule",
+   "answer": "According to the RISC-V Privileged Architecture specification (Section 2.3.1, *Reserved Writes Preserve Values, Reads Ignore Values (WPRI)*), the rules for a CSR field labeled **WPRI** are as follows:\n\n---\n\n### **Software Rules**\n* **Reads Ignore Values:** Software should ignore the values read from these fields [1].\n* **Writes Preserve Values:** Software should preserve the values held in these fields when writing values to other fields of the same register [1] (e.g., by using read-modify-write sequences).\n\n---\n\n### **Hardware / Implementation Rules**\n* **Read-Only Zero for Unfurnished Fields:** For forward compatibility, implementations that do not furnish these fields must make them **read-only zero** [1].\n* **Handling Updates in Future Definitions:** To simplify the software model, any backward-compatible future architectural definition of previously reserved fields within a CSR must cope with the possibility that a non-atomic read/modify/write sequence is used by software to update other fields in the CSR [1]. Alternatively, the original CSR definition must specify that subfields can only be updated atomically [2].",
+   "cited": [
+    [
+     "priv",
+     31
+    ],
+    [
+     "priv",
+     32
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 14.4
+  },
+  {
+   "id": "Q44",
+   "category": "prose_rule",
+   "answer": "When `vtype.vill` is set:\n\n* **Other `vtype` bits:** The remaining **XLEN-1 bits** in `vtype` must be zero [1], [2].\n* **Effect on vector instructions:** Any attempt to execute a vector instruction that depends upon `vtype` will raise an **illegal-instruction exception** [1]. \n  * Instructions that do not depend upon `vtype`\u2014specifically `vset{i}vl{i}` instructions and whole-register load and store instructions\u2014do not raise an exception on account of `vill` being set [1].\n  * In addition, when an unsupported configuration causes `vill` to be set, the `vl` register is also set to zero [2].",
+   "cited": [
+    [
+     "unpriv",
+     305
+    ],
+    [
+     "unpriv",
+     318
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 12.9
+  },
+  {
+   "id": "Q45",
+   "category": "prose_rule",
+   "answer": "Based on the RISC-V Privileged Architecture specification [1]:\n\n### 1. Which low bits of `mepc` are always zero\n* **In all implementations**: The lowest bit, **`mepc[0]`**, is always zero [1].\n* **In implementations that support only IALIGN=32**: The two lowest bits, **`mepc[1:0]`**, are always zero [1].\n\n---\n\n### 2. What happens to `mepc[1]` when IALIGN can switch between 16 and 32\nIf an implementation allows IALIGN to switch between 16 and 32 (for example, by modifying the `C` extension bit in the `misa` CSR) [1]:\n\n* **Masked on explicit reads**: Whenever **IALIGN=32**, bit `mepc[1]` is masked on reads so that it appears to be `0` [1].\n* **Masked on implicit reads**: This masking also applies to the implicit read performed by the **`MRET`** instruction [1].\n* **Remains writable**: Even though it is masked when IALIGN=32, bit `mepc[1]` **remains writable** [1].\n* **When switched back to IALIGN=16**: Bit `mepc[1]` is unmasked and reflects its stored value, enabling 16-bit instruction alignment [1].",
+   "cited": [
+    [
+     "priv",
+     55
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 13.2
+  },
+  {
+   "id": "Q46",
+   "category": "prose_rule",
+   "answer": "Based on the RISC-V Privileged Architecture specification for the **Smrnmi** extension:\n\n1. **Reset value of `mnstatus.NMIE`**:\n   * Upon reset, `mnstatus.NMIE` is reset to **0** [1], [2].\n\n2. **Can software clear it?**:\n   * **No.** Software can set `NMIE` to 1, but attempts by software to clear `NMIE` have no effect [2]. (The bit is cleared automatically by hardware when taking an RNMI trap [3]).\n\n3. **Effect of `NMIE=0` on `mstatus.MPRV`**:\n   * When `NMIE=0`, the hart behaves as though `mstatus.MPRV` were clear (0), regardless of the current setting of `mstatus.MPRV` [2].",
+   "cited": [
+    [
+     "priv",
+     70
+    ],
+    [
+     "priv",
+     99
+    ],
+    [
+     "priv",
+     100
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 9.5
+  },
+  {
+   "id": "Q47",
+   "category": "prose_rule",
+   "answer": "Under the **Smdbltrp** extension on RV64:\n\n1. **Value of MIE**: **`0`** (cleared to 0). When the `MDT` bit is set to `1` by an explicit CSR write, `mstatus.MIE` is cleared to `0`; on RV64, this clearing occurs regardless of any value written to `MIE` in the same CSR write [1].\n2. **Reset value of MDT**: **`1`**. Upon reset, the `MDT` field is set to `1` [1].",
+   "cited": [
+    [
+     "priv",
+     40
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 10.4
+  },
+  {
+   "id": "Q48",
+   "category": "prose_rule",
+   "answer": "Based on the RISC-V Privileged Architecture specification [1]:\n\n* **Lower bound when entry 0 is TOR:**  \n  Zero is used as the lower bound. Thus, PMP entry 0 matches any address $y$ such that $0 \\le y < \\text{pmpaddr}_0$ (i.e., $y < \\text{pmpaddr}_0$) [1].\n\n* **When $\\text{pmpaddr}_{i-1} \\ge \\text{pmpaddr}_i$:**  \n  If $\\text{pmpaddr}_{i-1} \\ge \\text{pmpaddr}_i$ and $\\text{pmpcfg}_i.\\text{A} = \\text{TOR}$, entry $i$ **matches no addresses** [1].",
+   "cited": [
+    [
+     "priv",
+     79
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 9.2
+  },
+  {
+   "id": "Q49",
+   "category": "prose_rule",
+   "answer": "Based on the RISC-V Privileged Architecture specification [1]:\n\n### 1. What Setting a PMP Entry's $L$ Bit Locks\nWhen the **$L$ (Lock)** bit is set on PMP entry $i$:\n* **Registers locked:** Writes to the configuration register (`pmp`$i$`cfg`) and the associated address register (`pmpaddr`$i$) are ignored [1].\n* **Duration:** Locked PMP entries remain locked until the hart is reset [1].\n* **Privilege enforcement:** In addition to preventing register modifications, the $L$ bit enforces the entry's $R/W/X$ permissions across **all** privilege modes, including Machine mode (M-mode) [1]. (When $L$ is clear, M-mode accesses matching the entry bypass permission checks and always succeed) [1].\n\n---\n\n### 2. Does It Lock an Entry Whose $A$ Field Is OFF?\n**Yes.** Setting the $L$ bit locks the PMP entry even when its $A$ (Address-Matching) field is set to `OFF` [1]. Once locked, writes to that entry's configuration and address registers continue to be ignored until reset [1].\n\n---\n\n### 3. Does It Affect the Previous Entry's Address Register?\n**Yes, conditionally:**\n* If PMP entry $i$ is locked and its address-matching mode is set to **TOR** (Top of Range, `pmp`$i$`cfg.A = TOR`), writes to the preceding address register (`pmpaddr`$i-1$) are **also ignored** [1]. \n* This is necessary because in TOR mode, `pmpaddr`$i-1$ defines the lower bound of entry $i$'s address range [2]; locking it prevents software from altering entry $i$'s protected memory bounds [1]. If $A$ is not set to TOR (e.g., `OFF`, `NA4`, or `NAPOT`), `pmpaddr`$i-1$ is not locked by entry $i$'s $L$ bit [1].",
+   "cited": [
+    [
+     "priv",
+     79
+    ],
+    [
+     "priv",
+     80
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 19.6
+  },
+  {
+   "id": "Q50",
+   "category": "prose_rule",
+   "answer": "According to the RISC-V Unprivileged Architecture specification (Section 13.3, *Eventual Success of Store-Conditional Instructions*, in the Zalrsc extension) [1], a constrained LR/SC loop must satisfy the following requirements regarding loop length and the instructions executed between `LR` and `SC`:\n\n---\n\n### 1. Maximum Length\n* **Instruction Count & Placement:** The loop must comprise at most **16 instructions placed sequentially in memory** [1].\n* **Byte Footprint:** In the base ISA, this restricts the length of the loop to fit within **64 contiguous instruction bytes** (to prevent undue restrictions on instruction cache and TLB size and associativity) [1].\n\n---\n\n### 2. What May Appear Between `LR` and `SC`\nAn LR/SC sequence begins with an `LR` instruction and ends with an `SC` instruction [1]. The dynamic code executed between `LR` and `SC` must satisfy the following:\n\n* **Permitted Instructions:**\n  * Can **only** contain instructions from the **base \"I\" instruction set** (or their compressed forms in the **C / Zca** and **Zcb** extensions) [1].\n  * Non-temporal locality (NTL) instructions from the `Zihintntl` extension are permitted because they are encoded as `ADD` instructions [2].\n\n* **Explicitly Excluded from the Base \"I\" Set:**\n  The dynamic execution between `LR` and `SC` cannot contain [1]:\n  * **Loads** (other than the initial `LR`)\n  * **Stores** (other than the terminating `SC`)\n  * **Backward jumps**\n  * **Taken backward branches**\n  * **`JALR`**\n  * **`FENCE`** instructions (including `PAUSE` from `Zihintpause`, which is encoded as a `FENCE` hint) [3]\n  * **`SYSTEM`** instructions\n\n* **Other Instruction Extensions Disallowed:**\n  Because only base \"I\" instructions (and permitted compressed subsets) are allowed, other instruction sets\u2014such as floating-point instructions, integer multiply/divide (`M`), and AMOs\u2014are excluded [1], [4].\n\n---\n\n### Additional Requirements for a Constrained LR/SC Loop\nTo guarantee eventual forward progress, the loop must also adhere to the following [1]:\n* **Retry Code:** The code to retry a failing LR/SC sequence may contain backward branches or jumps to repeat the LR/SC sequence, but otherwise follows the same instruction constraints as the code between `LR` and `SC` [1].\n* **Address and Data Size:** The `SC` must target the same effective address and use the same data size as the latest `LR` executed by the same hart [1].\n* **Eventuality Property:** Both `LR` and `SC` addresses must lie within a memory region designated with the LR/SC eventuality property (e.g., `RsrvEventual` in the platform's Physical Memory Attributes) [1], [5].",
+   "cited": [
+    [
+     "priv",
+     73
+    ],
+    [
+     "unpriv",
+     76
+    ],
+    [
+     "unpriv",
+     78
+    ],
+    [
+     "unpriv",
+     89
+    ],
+    [
+     "unpriv",
+     90
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 25.8
+  },
+  {
+   "id": "Q51",
+   "category": "disambiguation",
+   "answer": "In the RISC-V Privileged Architecture (including the Hypervisor extension), traps write an exception code to the `mcause` register with the **Interrupt bit (bit XLEN\u22121) set to 0** to signify a synchronous exception [1].\n\n---\n\n### Overview & Comparison\n\n| Exception Name | `mcause` Code (Interrupt = 0) | Architectural Stage / Source | Target / Address Type |\n| :--- | :---: | :--- | :--- |\n| **Instruction access fault** | **1** | PMA / PMP check failure or physical bus error [2] [3] | Physical address (PA) [3] |\n| **Instruction page fault** | **12** | First-stage virtual address translation (Sv32/Sv39/Sv48/Sv57) [4] [2] | Virtual address (VA) [2] |\n| **Instruction guest-page fault** | **20** | Second-stage (G-stage) guest-physical address translation under the **H extension** [5] [2] | Guest physical address (GPA) [6] |\n\n---\n\n### Detailed Distinction\n\n#### 1. Instruction Access Fault (`mcause` code 1)\n* **Cause**: Raised when an instruction fetch attempts to access physical memory that violates Physical Memory Protection (PMP) rules, Physical Memory Attributes (PMAs), or triggers a hardware bus/access error [4] [3].\n* **When it occurs**:\n  * In bare/untranslated mode, when fetching from a physical address without execute permissions according to PMP/PMA [3].\n  * In virtual memory mode, when the physical address resulting from translation violates PMP/PMA permissions [3], or when an implicit memory access during page table walks hits a PMP/PMA access violation [2].\n* **Associated Trap Information**: `mtval` (or `stval` if delegated) typically holds the faulting address.\n\n#### 2. Instruction Page Fault (`mcause` code 12)\n* **Cause**: Raised during first-stage (VS-stage or S-stage) page-based virtual memory address translation for an instruction fetch [2].\n* **When it occurs**:\n  * The page table entry (PTE) is invalid (`V=0`).\n  * The page does not have execute permissions (`X=0`).\n  * Privilege mode violations occur (e.g., executing user pages in supervisor mode without appropriate permissions or violating the `U` bit rules) [4].\n  * PTE `A` (Accessed) bit checks fail when hardware management of A/D bits is not implemented or disabled [4].\n* **Delegation**: Commonly delegated to S-mode OS kernels (via `medeleg`) to handle demand paging or protection violations without needing machine-mode intervention [4].\n* **Associated Trap Information**: `mtval` (or `stval`) holds the faulting virtual address.\n\n#### 3. Instruction Guest-Page Fault (`mcause` code 20, Hypervisor Extension)\n* **Cause**: Introduced by the Hypervisor (H) extension for two-stage address translation [5] [2]. It occurs during second-stage (G-stage) address translation when translating an instruction fetch from a guest physical address (GPA) to a supervisor physical address (SPA) [5] [2].\n* **When it occurs**:\n  * While executing in a virtual machine (`V=1`), an instruction fetch undergoes first-stage translation (producing a GPA) or is an implicit fetch access that fails second-stage translation in the hypervisor's G-stage page tables [2] [6].\n  * The G-stage PTE is invalid, lacks execute permission, or violates guest translation rules [5] [2].\n* **Associated Trap Information**:\n  * `mtval` / `stval`: Written with the faulting virtual address.\n  * `mtval2` / `htval`: Written with the faulting guest physical address (GPA) [6] [7].\n  * `mtinst` / `htinst`: Written with pseudo-instruction or transformed trap instruction information [6] [7].",
+   "cited": [
+    [
+     "priv",
+     15
+    ],
+    [
+     "priv",
+     185
+    ],
+    [
+     "priv",
+     186
+    ],
+    [
+     "priv",
+     188
+    ],
+    [
+     "priv",
+     192
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 31.8
+  },
+  {
+   "id": "Q52",
+   "category": "disambiguation",
+   "answer": "In the RISC-V Privileged Architecture (specifically when the Hypervisor extension is implemented), the **MPV** (Machine Previous Virtualization Mode) bit is located as follows:\n\n| Architecture | Register | Bit Position | Description |\n| :--- | :--- | :--- | :--- |\n| **RV64** (MXLEN=64) | **`mstatus`** | **Bit 39** | Lives in the upper half of the 64-bit `mstatus` register [1]. |\n| **RV32** (MXLEN=32) | **`mstatush`** | **Bit 7** | Lives in the RV32-only 32-bit `mstatush` CSR [2], [1]. |\n\n### Key Differences & Details\n\n1. **Register Difference**:\n   * On **RV64**, `mstatus` is a 64-bit CSR, and the hypervisor extension adds `MPV` (along with `GVA` at bit 38) directly into `mstatus` [3], [1].\n   * On **RV32**, `mstatus` remains 32 bits wide and its layout is unchanged [2]. Instead, `MPV` (and `GVA` at bit 6) lives in the companion register **`mstatush`** (Machine Status High) [2], [1].\n\n2. **Bit Offset Relationship**:\n   * `mstatush` corresponds to the upper 32 bits (bits 63:32) of RV64's `mstatus` [4]. \n   * Consequently, bit 39 of `mstatus` on RV64 maps directly to bit $39 - 32 = 7$ in `mstatush` on RV32 [2], [1].",
+   "cited": [
+    [
+     "priv",
+     39
+    ],
+    [
+     "priv",
+     177
+    ],
+    [
+     "priv",
+     178
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 20.1
+  },
+  {
+   "id": "Q53",
+   "category": "disambiguation",
+   "answer": "**No**, S-mode cannot see the `MPP` (Machine Previous Privilege) field through `sstatus` [1].\n\n### Key Architectural Differences:\n\n1. **`sstatus` Layout and Visibility**:\n   - `sstatus` is a restricted subset (or view) of the `mstatus` register [1] [2].\n   - In `mstatus`, bits `[12:11]` contain the 2-bit **`MPP`** field, which holds the previous privilege mode (User, Supervisor, or Machine) prior to entering M-mode [2].\n   - In `sstatus`, bits `[12:11]` are reserved as **`WPRI`** (Reserved Writes Preserve Values, Reads Ignore Values) and are not accessible to S-mode [1].\n\n2. **Supervisor Equivalent (`SPP`)**:\n   - Instead of `MPP`, supervisor mode only has access to the **`SPP`** (Supervisor Previous Privilege) bit at bit `8` of both `sstatus` and `mstatus` [1] [2].\n   - Because traps into S-mode can only originate from User mode (U-mode) or Supervisor mode (S-mode)\u2014never from Machine mode (M-mode)\u2014`SPP` is only 1 bit wide:\n     - `0` indicates the trap originated from User mode [3].\n     - `1` indicates the trap originated from Supervisor mode [3].\n\nTherefore, S-mode has no architectural visibility into or control over `MPP` through `sstatus`.",
+   "cited": [
+    [
+     "priv",
+     120
+    ],
+    [
+     "priv",
+     178
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 12.6
+  },
+  {
+   "id": "Q54",
+   "category": "disambiguation",
+   "answer": "According to the RISC-V Privileged Architecture specification [1]:\n\n| Instruction | `funct7` (Binary) | `funct7` (Hexadecimal) | `funct3` | `rd` | `opcode` |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **`HFENCE.VVMA`** | `0010001` | `0x11` | `000` (`PRIV`) | `00000` (`x0`) | `1110011` (`SYSTEM`) |\n| **`HFENCE.GVMA`** | `0110001` | `0x31` | `000` (`PRIV`) | `00000` (`x0`) | `1110011` (`SYSTEM`) |\n\nThe distinguishing field is bit 29 (the second bit from the left in `funct7`):\n- **`HFENCE.VVMA`** sets `funct7` to **`0010001`** (`0x11`) [1].\n- **`HFENCE.GVMA`** sets `funct7` to **`0110001`** (`0x31`) [1].",
+   "cited": [
+    [
+     "priv",
+     210
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 12.9
+  },
+  {
+   "id": "Q55",
+   "category": "disambiguation",
+   "answer": "In the RISC-V privileged architecture, the format of the **`hgatp`** (Hypervisor Guest Address Translation and Protection) register differs depending on whether **HSXLEN** is 32 or 64 [1]:\n\n| Architectural Width | Field Bit Positions | Field Width (Maximum / Allocated) | Surrounding Fields |\n| :--- | :--- | :--- | :--- |\n| **HSXLEN = 32** | Bits **28\u201322** [1] | **7 bits** [1] | Preceded by reserved `0` (bits 30\u201329) & `MODE` (bit 31); followed by `PPN` (bits 21\u20130) [1] |\n| **HSXLEN = 64** | Bits **57\u201344** [1] | **14 bits** [1] | Preceded by reserved `0` (bits 59\u201358) & `MODE` (bits 63\u201360); followed by `PPN` (bits 43\u20130) [1] |\n\n---\n\n### Key Details & Implementation Notes\n\n- **HSXLEN = 32**:\n  - **Location**: Bits **28 to 22** of `hgatp` [1].\n  - **Width**: **7 bits wide** (`VMIDMAX = 7` under Sv32x4) [1], [2].\n- **HSXLEN = 64**:\n  - **Location**: Bits **57 to 44** of `hgatp` [1].\n  - **Width**: **14 bits wide** (`VMIDMAX = 14` under Sv39x4, Sv48x4, and Sv57x4) [1], [2].\n- **WARL Field Behavior & Implemented Bits**:\n  - The `VMID` field is designated as **WARL** (Write-Any, Read-Legal) [1].\n  - An implementation is not required to implement the full width; the actual number of implemented bits (`VMIDLEN`) is unspecified and may be zero [2].\n  - When implemented (`VMIDLEN > 0`), the least-significant bits are implemented first (`VMID[VMIDLEN-1:0]`) [2].",
+   "cited": [
+    [
+     "priv",
+     169
+    ],
+    [
+     "priv",
+     170
+    ]
+   ],
+   "facts": [
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 13.7
+  },
+  {
+   "id": "Q56",
+   "category": "disambiguation",
+   "answer": "In the RISC-V base opcode map (Table 72, `inst[1:0]=11`) [1] [2]:\n\n- **Shared `inst[4:2]` column**: `101` [3] [2]\n- **Distinguishing `inst[6:5]` rows**:\n  - **OP-V**: row `10` (yielding opcode `1010111\u2082` / `0x57`) [2] [4]\n  - **OP-VE**: row `11` (yielding opcode `1110111\u2082` / `0x77`) [2]",
+   "cited": [
+    [
+     "unpriv",
+     335
+    ],
+    [
+     "unpriv",
+     603
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 22.1
+  },
+  {
+   "id": "Q57",
+   "category": "disambiguation",
+   "answer": "### 1. What Distinguishes Their Encodings\n\nBoth instructions share:\n- **`opcode`**: `1110011` (`SYSTEM`) [1]\n- **`funct3`**: `100` (`PRIVM`) [1]\n- **`funct7`**: `0110100` [1]\n- Standard **`rs1`** (source address) and **`rd`** (destination register) fields [1]\n\nThey are distinguished by the fixed value in the **`rs2`** field (bits 24\u201320):\n- **`HLV.WU`**: `rs2` = `00001` [2]\n- **`HLVX.WU`**: `rs2` = `00011` [1]\n\n---\n\n### 2. Availability on RV32\n\n**No, both are not available on RV32.** Only `HLVX.WU` is available on RV32 [3]:\n\n- **`HLV.WU` is NOT available on RV32**: It is an RV64-only instruction [4]. In RV32, `HLV.W` already loads a 32-bit value into a 32-bit register (no distinct unsigned extension is defined or needed, just as base integer `LWU` is not present in RV32I) [5].\n- **`HLVX.WU` IS available on RV32**: Unlike `HLV.WU`, `HLVX.WU` is explicitly valid for RV32 [3]. On RV32, it functions as an execute-permission variant of `HLV.W` (since sign vs. zero extension is irrelevant when writing a 32-bit value into a 32-bit register) [3].",
+   "cited": [
+    [
+     "priv",
+     175
+    ],
+    [
+     "priv",
+     176
+    ],
+    [
+     "priv",
+     210
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 20.2
+  },
+  {
+   "id": "Q58",
+   "category": "disambiguation",
+   "answer": "In the RISC-V Cache-Management Operation (CMO) extensions (`Zicbom` and `Zicboz`), `CBO.INVAL`, `CBO.CLEAN`, `CBO.FLUSH`, and `CBO.ZERO` are encoded under the `MISC-MEM` opcode (`0001111`), `rd = 00000`, and `funct3 = 010`, with `imm[11:0]` (bits `31:20`) selecting the specific operation:\n\n| Instruction | Extension | `imm[11:0]` (Binary) | `imm[11:0]` (Hex) | `imm[11:0]` (Decimal) | Citation |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| **`CBO.INVAL`** | `Zicbom` | `0000 0000 0000` | `0x000` | `0` | [1] |\n| **`CBO.CLEAN`** | `Zicbom` | `0000 0000 0001` | `0x001` | `1` | [2] |\n| **`CBO.FLUSH`** | `Zicbom` | `0000 0000 0010` | `0x002` | `2` | [3] |\n| **`CBO.ZERO`** | `Zicboz` | `0000 0000 0100` | `0x004` | `4` | [4] |",
+   "cited": [
+    [
+     "unpriv",
+     127
+    ],
+    [
+     "unpriv",
+     128
+    ],
+    [
+     "unpriv",
+     129
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 18.6
+  },
+  {
+   "id": "Q59",
+   "category": "disambiguation",
+   "answer": "According to the RISC-V Privileged Architecture specification, `satp` and `hgatp` handle writes with an unsupported `MODE` differently:\n\n* **`satp` (Supervisor Address Translation and Protection):**\n  If `satp` is written with an unsupported `MODE` value, **the entire write has no effect** and **no fields in `satp` are modified** [1]. Even if other fields (such as `ASID` or `PPN`) contain legal values, the entire register write is completely ignored.\n\n* **`hgatp` (Hypervisor Guest Address Translation and Protection):**\n  A write to `hgatp` with an unsupported `MODE` value **is not ignored** [2]. Instead, the fields of `hgatp` behave as standard **WARL** (Write Any Values, Reads Legal Values) fields when so indicated [2]. The CSR write as a whole takes effect: the `MODE` field resolves to a legal supported value per WARL rules, and the remaining fields (such as `VMID` and `PPN`) are updated according to their individual field definitions rather than the entire write being dropped.",
+   "cited": [
+    [
+     "priv",
+     132
+    ],
+    [
+     "priv",
+     170
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 18.0
+  },
+  {
+   "id": "Q60",
+   "category": "disambiguation",
+   "answer": "According to the RISC-V Privileged Architecture specification (Section 11.1.2, *Supervisor Control Transfer Records Control Register (`sctrctl`)*), the `sctrctl` register provides supervisor-mode access to a subset of `mctrctl` [1].\n\nThe `mctrctl` fields that are **not reachable through `sctrctl`** are:\n\n1. **`M`** (Machine-mode transfer recording enable) at **bit 2** [1], [2], [3]\n2. **`MTE`** (Machine-mode external trap recording enable) at **bit 9** [1], [4], [5]\n\nIn `sctrctl`, bits 2 and 9 are **read-only 0**, making these machine-level control fields inaccessible to supervisor mode, while all other `mctrctl` fields remain accessible [1].",
+   "cited": [
+    [
+     "priv",
+     106
+    ],
+    [
+     "priv",
+     107
+    ]
+   ],
+   "facts": [
+    true,
+    true,
+    true
+   ],
+   "correct": true,
+   "citation_hit": true,
+   "seconds": 17.1
+  }
+ ]
+}

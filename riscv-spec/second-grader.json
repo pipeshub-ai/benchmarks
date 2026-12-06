@@ -1,0 +1,3515 @@
+{
+ "second_grader": "gemini/gemini-4-carbon",
+ "summary": {
+  "pipeshub": {
+   "first_fully_correct": 59,
+   "second_fully_correct": 58,
+   "verdict_agreement": 59,
+   "n": 60,
+   "disagree": [
+    "Q06"
+   ]
+  },
+  "long_context": {
+   "first_fully_correct": 56,
+   "second_fully_correct": 54,
+   "verdict_agreement": 58,
+   "n": 60,
+   "disagree": [
+    "Q03",
+    "Q11"
+   ]
+  },
+  "plain_rag": {
+   "first_fully_correct": 46,
+   "second_fully_correct": 46,
+   "verdict_agreement": 60,
+   "n": 60,
+   "disagree": []
+  },
+  "model_only": {
+   "first_fully_correct": 33,
+   "second_fully_correct": 31,
+   "verdict_agreement": 58,
+   "n": 60,
+   "disagree": [
+    "Q30",
+    "Q59"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "system": "pipeshub",
+   "id": "Q01",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both CSR address and HRO access class are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q02",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both CSR address and access privilege match the key."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q03",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All facts accurately stated in the table."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q04",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q05",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All register aliases match the key facts accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q06",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Incorrectly claims encoding 101 is also reserved alongside 11x."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q07",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated clearly and accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q08",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both constants are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q09",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q10",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q11",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q12",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions and reserved fields accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q13",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit ranges and widths match the key facts."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q14",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both bit positions are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q15",
+   "first_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Does not mention that MODE 0 is Bare."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q16",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both RV64 and RV32 bit positions are stated accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q17",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions are stated accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q18",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions are stated accurately in the table."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q19",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions are stated accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q20",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q21",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields and values match the key facts accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q22",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the answer key accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q23",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the key facts."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q24",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All three encoding fields match the key facts."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q25",
+   "first_facts": [
+    true
+   ],
+   "second_facts": [
+    true
+   ],
+   "second_note": "Correctly identifies the major opcode as OP-V."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q26",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields and values accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q27",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key encoding facts are accurately and clearly stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q28",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields and names match the key facts accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q29",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q30",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encodings and register-pair constraints are accurately stated; parenthetical context omitted."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q31",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q32",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q33",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q34",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both interrupt codes and descriptions match the answer key."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q35",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q36",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q37",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both exceptions and cause codes are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q38",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q39",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q40",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts accurately stated; sstatus.VS aliases mstatus.VS."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q41",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Accurately states both key facts."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q42",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly stated; write-only confirms CSR is written."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q43",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q44",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q45",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q46",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q47",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated clearly and accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q48",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q49",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q50",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All three key facts are accurately and explicitly stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q51",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All three exception codes are accurately stated and explained."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q52",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both RV64 and RV32 locations and bit positions are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q53",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q54",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated in the table."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q55",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both widths and bit positions are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q56",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q57",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q58",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All immediate values match the key facts accurately."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q59",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "pipeshub",
+   "id": "Q60",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q01",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both CSR address and HRO read-only privilege are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q02",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both CSR address and privilege level are correctly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q03",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Omits that vstimecmph exists for RV32 only."
+  },
+  {
+   "system": "long_context",
+   "id": "Q04",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q05",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All register aliases and unmapped entries are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q06",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q07",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q08",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are stated clearly and accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q09",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q10",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both values are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q11",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Does not explicitly state it is a 2-bit field."
+  },
+  {
+   "system": "long_context",
+   "id": "Q12",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions and fields match the specification exactly."
+  },
+  {
+   "system": "long_context",
+   "id": "Q13",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All fields, bit positions, and widths match the key."
+  },
+  {
+   "system": "long_context",
+   "id": "Q14",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both bit positions stated accurately despite truncation."
+  },
+  {
+   "system": "long_context",
+   "id": "Q15",
+   "first_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Omits that MODE 0 is Bare."
+  },
+  {
+   "system": "long_context",
+   "id": "Q16",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "All bit positions for RV64 and RV32 match the key."
+  },
+  {
+   "system": "long_context",
+   "id": "Q17",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions match the key facts accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q18",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions match the answer key accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q19",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions are stated accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q20",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q21",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All fields and values match the answer key accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q22",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the answer key."
+  },
+  {
+   "system": "long_context",
+   "id": "Q23",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q24",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All values match the answer key."
+  },
+  {
+   "system": "long_context",
+   "id": "Q25",
+   "first_facts": [
+    true
+   ],
+   "second_facts": [
+    true
+   ],
+   "second_note": "Correctly identifies the major opcode as OP-V."
+  },
+  {
+   "system": "long_context",
+   "id": "Q26",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All fields and encodings match the key facts accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q27",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and explicitly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q28",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q29",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q30",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All required encodings and register constraints are stated accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q31",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q32",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q33",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q34",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both interrupt codes are accurately identified and explained."
+  },
+  {
+   "system": "long_context",
+   "id": "Q35",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q36",
+   "first_facts": [
+    true,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer is truncated; only names the exception without conditions or code."
+  },
+  {
+   "system": "long_context",
+   "id": "Q37",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both exceptions and cause codes are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q38",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q39",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q40",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "sstatus.VS aliases mstatus.VS; all facts accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q41",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Accurately states both facts using exact specification wording."
+  },
+  {
+   "system": "long_context",
+   "id": "Q42",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q43",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q44",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q45",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q46",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated clearly and accurately."
+  },
+  {
+   "system": "long_context",
+   "id": "Q47",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q48",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are accurately and clearly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q49",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q50",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q51",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All exception codes match the answer key."
+  },
+  {
+   "system": "long_context",
+   "id": "Q52",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both bit positions and CSR names match exactly."
+  },
+  {
+   "system": "long_context",
+   "id": "Q53",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are accurately and explicitly stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q54",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Omits funct3 and opcode values."
+  },
+  {
+   "system": "long_context",
+   "id": "Q55",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both widths and bit positions are accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q56",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q57",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q58",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All immediate values are correctly stated in binary and hex."
+  },
+  {
+   "system": "long_context",
+   "id": "Q59",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are explicitly and accurately stated."
+  },
+  {
+   "system": "long_context",
+   "id": "Q60",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Does not explicitly state that all other fields are accessible."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q01",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both CSR number and HRO read-only privilege are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q02",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both CSR address and privilege level are correctly stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q03",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All facts accurately and clearly stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q04",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q05",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q06",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q07",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q08",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both constants are accurately identified."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q09",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer states excerpts lack the required htinst values."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q10",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are stated accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q11",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All facts stated clearly; 2-bit width indicated via [1:0] notation."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q12",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions and ranges match the answer key."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q13",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q14",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both bit positions match the key facts accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q15",
+   "first_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "MODE 0 (Bare) is omitted."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q16",
+   "first_facts": [
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false
+   ],
+   "second_note": "Answer states information is missing; neither fact provided."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q17",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions match the answer key."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q18",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions match the key facts exactly."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q19",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions are stated correctly."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q20",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are explicitly and accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q21",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All fields and encodings match the key."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q22",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the key facts accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q23",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q24",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the key facts."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q25",
+   "first_facts": [
+    true
+   ],
+   "second_facts": [
+    true
+   ],
+   "second_note": "Correctly identifies the major opcode as OP-V."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q26",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the answer key accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q27",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match; binary equivalents omitted."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q28",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the answer key."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q29",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q30",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All requested encodings and register constraints are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q31",
+   "first_facts": [
+    true,
+    false,
+    false
+   ],
+   "second_facts": [
+    true,
+    false,
+    false
+   ],
+   "second_note": "Answer is truncated; misses facts 2 and 3."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q32",
+   "first_facts": [
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    false
+   ],
+   "second_note": "Missing exception code 22."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q33",
+   "first_facts": [
+    false,
+    true,
+    true
+   ],
+   "second_facts": [
+    false,
+    true,
+    true
+   ],
+   "second_note": "Missed scause code 21; accurately stated htval contents and shift."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q34",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated clearly and accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q35",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated clearly and accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q36",
+   "first_facts": [
+    true,
+    false,
+    false
+   ],
+   "second_facts": [
+    true,
+    false,
+    false
+   ],
+   "second_note": "Omits illegal-instruction rule and exception code 22."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q37",
+   "first_facts": [
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false
+   ],
+   "second_note": "Identifies exceptions correctly, but omits both required cause codes (22, 2)."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q38",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q39",
+   "first_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Omitted mcause code 2 for illegal instruction."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q40",
+   "first_facts": [
+    false,
+    true,
+    false
+   ],
+   "second_facts": [
+    false,
+    true,
+    false
+   ],
+   "second_note": "Omits vsstatus/mstatus rule and numeric cause code 2."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q41",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Accurately states both key facts, though omits explicit field names."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q42",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Omits stating that the CSR is still written."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q43",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q44",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q45",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q46",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q47",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q48",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q49",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q50",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Omitted SC effective address and data size requirement."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q51",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All exception codes accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q52",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both RV64 and RV32 bit locations match exactly."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q53",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are accurately and clearly stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q54",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer states encodings are missing from provided excerpts."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q55",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q56",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q57",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q58",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All immediate values match correctly in binary and hex."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q59",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated clearly and accurately."
+  },
+  {
+   "system": "plain_rag",
+   "id": "Q60",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Does not explicitly state all other fields are accessible."
+  },
+  {
+   "system": "model_only",
+   "id": "Q01",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Correctly identifies CSR address 0xE12 and HS-mode read-only access."
+  },
+  {
+   "system": "model_only",
+   "id": "Q02",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both CSR address and privilege level are stated accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q03",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Incorrectly states VS-mode privilege instead of HRW (Hypervisor Read/Write)."
+  },
+  {
+   "system": "model_only",
+   "id": "Q04",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q05",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer is incomplete and states none of the key facts."
+  },
+  {
+   "system": "model_only",
+   "id": "Q06",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Incorrectly includes 101 as reserved instead of just 11x."
+  },
+  {
+   "system": "model_only",
+   "id": "Q07",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Truncated answer; states wrong value for function return and misses other facts."
+  },
+  {
+   "system": "model_only",
+   "id": "Q08",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both constants and encodings are accurately identified."
+  },
+  {
+   "system": "model_only",
+   "id": "Q09",
+   "first_facts": [
+    true,
+    false,
+    false
+   ],
+   "second_facts": [
+    true,
+    false,
+    false
+   ],
+   "second_note": "Answer is truncated before stating the write value or zero restriction."
+  },
+  {
+   "system": "model_only",
+   "id": "Q10",
+   "first_facts": [
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false
+   ],
+   "second_note": "States 20 bits instead of 19; cuts off before max value."
+  },
+  {
+   "system": "model_only",
+   "id": "Q11",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately and clearly stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q12",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions and reserved fields match the key facts."
+  },
+  {
+   "system": "model_only",
+   "id": "Q13",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All fields, bit positions, and widths match the key."
+  },
+  {
+   "system": "model_only",
+   "id": "Q14",
+   "first_facts": [
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    false
+   ],
+   "second_note": "VGEIN is correct; VTVM is incorrectly given as bit 18."
+  },
+  {
+   "system": "model_only",
+   "id": "Q15",
+   "first_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Omits that MODE 0 is Bare."
+  },
+  {
+   "system": "model_only",
+   "id": "Q16",
+   "first_facts": [
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false
+   ],
+   "second_note": "Answer cut off before stating specific bit positions."
+  },
+  {
+   "system": "model_only",
+   "id": "Q17",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions match the answer key."
+  },
+  {
+   "system": "model_only",
+   "id": "Q18",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions match the key facts accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q19",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All bit positions match the key facts."
+  },
+  {
+   "system": "model_only",
+   "id": "Q20",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer cuts off before stating any field positions."
+  },
+  {
+   "system": "model_only",
+   "id": "Q21",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All field encodings and descriptions match the answer key."
+  },
+  {
+   "system": "model_only",
+   "id": "Q22",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the answer key."
+  },
+  {
+   "system": "model_only",
+   "id": "Q23",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields match the specification accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q24",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are stated accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q25",
+   "first_facts": [
+    true
+   ],
+   "second_facts": [
+    true
+   ],
+   "second_note": "Correctly identifies the major opcode as OP-V."
+  },
+  {
+   "system": "model_only",
+   "id": "Q26",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All fields match the key facts accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q27",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer is truncated before the encoding table values appear."
+  },
+  {
+   "system": "model_only",
+   "id": "Q28",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All encoding fields and MISC-MEM opcode match the specification."
+  },
+  {
+   "system": "model_only",
+   "id": "Q29",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer is incomplete and states no key facts."
+  },
+  {
+   "system": "model_only",
+   "id": "Q30",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Odd registers are reserved, not guaranteed illegal-instruction exceptions."
+  },
+  {
+   "system": "model_only",
+   "id": "Q31",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Omitted M-mode handling and medeleg delegation condition."
+  },
+  {
+   "system": "model_only",
+   "id": "Q32",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both the exception type and code 22 are correctly stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q33",
+   "first_facts": [
+    false,
+    false,
+    true
+   ],
+   "second_facts": [
+    false,
+    false,
+    true
+   ],
+   "second_note": "Gave scause 20, not 21; omitted htval can be zero."
+  },
+  {
+   "system": "model_only",
+   "id": "Q34",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both interrupt codes are accurately identified."
+  },
+  {
+   "system": "model_only",
+   "id": "Q35",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are clearly and accurately stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q36",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Answer incorrectly claims illegal-instruction exception (code 2) instead of virtual-instruction (22)."
+  },
+  {
+   "system": "model_only",
+   "id": "Q37",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both exceptions and cause codes are stated accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q38",
+   "first_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Claims read-only access returns BIST/zeros instead of raising illegal-instruction exception."
+  },
+  {
+   "system": "model_only",
+   "id": "Q39",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Claims vsenvcfg.SSE=0 in VU-mode raises illegal-instruction instead of virtual-instruction."
+  },
+  {
+   "system": "model_only",
+   "id": "Q40",
+   "first_facts": [
+    false,
+    true,
+    true
+   ],
+   "second_facts": [
+    false,
+    false,
+    true
+   ],
+   "second_note": "Falsely claims HS sstatus.VS=Off causes virtual-instruction; omits mstatus.VS rule."
+  },
+  {
+   "system": "model_only",
+   "id": "Q41",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Accurately states both key facts clearly."
+  },
+  {
+   "system": "model_only",
+   "id": "Q42",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Omitted that the CSR is still written."
+  },
+  {
+   "system": "model_only",
+   "id": "Q43",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Contradicts fact 3 by permitting arbitrary read values instead of zero."
+  },
+  {
+   "system": "model_only",
+   "id": "Q44",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Omits whole register loads and stores from non-dependent instructions."
+  },
+  {
+   "system": "model_only",
+   "id": "Q45",
+   "first_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_facts": [
+    true,
+    false,
+    true
+   ],
+   "second_note": "Contradicts fact 2 by claiming mepc[1] is unmasked and mret traps."
+  },
+  {
+   "system": "model_only",
+   "id": "Q46",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All key facts are accurately stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q47",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Incorrectly states MDT reset value is 0 instead of 1."
+  },
+  {
+   "system": "model_only",
+   "id": "Q48",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are clearly and accurately stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q49",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Contradicts TOR behavior; claims pmpaddr[i-1] remains writable."
+  },
+  {
+   "system": "model_only",
+   "id": "Q50",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Omits contiguous memory and address/size match; wrongly forbids forward JAL/untaken branches."
+  },
+  {
+   "system": "model_only",
+   "id": "Q51",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All exception codes match the answer key accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q52",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both RV64 and RV32 MPV bit locations are accurately stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q53",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are accurately stated."
+  },
+  {
+   "system": "model_only",
+   "id": "Q54",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All facts accurately stated with exact binary values."
+  },
+  {
+   "system": "model_only",
+   "id": "Q55",
+   "first_facts": [
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true
+   ],
+   "second_note": "Both key facts are stated accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q56",
+   "first_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Omitted the inst[6:5] row for OP-VE."
+  },
+  {
+   "system": "model_only",
+   "id": "Q57",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All facts accurately stated despite truncation at the end."
+  },
+  {
+   "system": "model_only",
+   "id": "Q58",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_note": "All immediate values match the key facts accurately."
+  },
+  {
+   "system": "model_only",
+   "id": "Q59",
+   "first_facts": [
+    true,
+    true,
+    true
+   ],
+   "second_facts": [
+    true,
+    true,
+    false
+   ],
+   "second_note": "Mischaracterizes hgatp WARL behavior as ignoring MODE and writing exact VMID/PPN."
+  },
+  {
+   "system": "model_only",
+   "id": "Q60",
+   "first_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_facts": [
+    false,
+    false,
+    false
+   ],
+   "second_note": "Truncated answer; misses bit 9 (MTE), read-only zero behavior, other fields."
+  }
+ ]
+}
